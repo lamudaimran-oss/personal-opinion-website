@@ -1,22 +1,82 @@
 
-import React from "react";
-import { ArrowUpRight, Menu, Search } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Search } from "lucide-react";
+import { supabase } from "./lib/supabase";
+import { getPublishedArticles } from "./lib/articles";
+import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
 
 function App() {
+  const [user, setUser] = useState(null);
+  const [adminMode, setAdminMode] = useState(
+    window.location.pathname === "/admin"
+  );
+  const [articles, setArticles] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!supabase) {
+      setLoading(false);
+      setError("Koneksi database belum dikonfigurasi.");
+      return;
+    }
+
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user || null);
+    });
+
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        setUser(session?.user || null);
+      }
+    );
+
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (adminMode) {
+      setLoading(false);
+      return;
+    }
+
+    async function loadArticles() {
+      try {
+        const data = await getPublishedArticles();
+        setArticles(data || []);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadArticles();
+  }, [adminMode]);
+
+  if (adminMode) {
+    return user ? (
+      <Dashboard user={user} onLogout={() => setUser(null)} />
+    ) : (
+      <Login onLogin={setUser} />
+    );
+  }
+
   return (
     <main className="website">
       <header className="header">
-        <div className="brand">PERSONAL JOURNAL</div>
+        <a href="/" className="brand">PERSONAL JOURNAL</a>
 
         <nav className="navigation">
-          <a href="#home">Beranda</a>
+          <a href="/">Beranda</a>
           <a href="#articles">Tulisan</a>
           <a href="#about">Tentang</a>
         </nav>
 
-        <button className="search-button" aria-label="Cari tulisan">
+        <a href="/admin" className="search-button" aria-label="Admin">
           <Search size={19} />
-        </button>
+        </a>
       </header>
 
       <section className="hero" id="home">
@@ -45,12 +105,36 @@ function App() {
             <p className="eyebrow">ARSIP PEMIKIRAN</p>
             <h2>Tulisan terbaru</h2>
           </div>
-          <span>01 — 2026</span>
+          <span>JURNAL OPINI</span>
         </div>
 
-        <div className="empty-articles">
-          <p>Belum ada tulisan yang diterbitkan.</p>
-        </div>
+        {loading ? (
+          <div className="empty-articles">Memuat tulisan...</div>
+        ) : error ? (
+          <div className="empty-articles">{error}</div>
+        ) : articles.length === 0 ? (
+          <div className="empty-articles">
+            Belum ada tulisan yang diterbitkan.
+          </div>
+        ) : (
+          <div className="public-article-list">
+            {articles.map((article) => (
+              <article className="public-article" key={article.id}>
+                <p className="eyebrow">
+                  {article.categories?.name || "OPINI"}
+                </p>
+                <h3>{article.title}</h3>
+                <p>{article.excerpt}</p>
+                <span>
+                  {article.author_name || "Penulis"} ·{" "}
+                  {article.published_at
+                    ? new Date(article.published_at).toLocaleDateString("id-ID")
+                    : ""}
+                </span>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <footer id="about">
