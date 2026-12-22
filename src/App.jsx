@@ -38,6 +38,12 @@ function App() {
   }
 );
 
+    if (event === "PASSWORD_RECOVERY") {
+      setResetMode(true);
+    }
+  }
+);
+
     return () => listener.subscription.unsubscribe();
   }, []);
 
@@ -63,7 +69,9 @@ function App() {
 
     loadArticles();
   }, [adminMode]);
-
+if (resetMode) {
+  return <ResetPassword />;
+}
   if (adminMode) {
     return user ? (
       <Dashboard user={user} onLogout={() => setUser(null)} />
