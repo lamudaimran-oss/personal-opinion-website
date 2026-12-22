@@ -5,6 +5,7 @@ import { supabase } from "./lib/supabase";
 import { getPublishedArticles } from "./lib/articles";
 import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
+import ResetPassword from "./components/ResetPassword";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -14,7 +15,8 @@ function App() {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
+  const [resetMode, setResetMode] = useState(false);
+  
   useEffect(() => {
     if (!supabase) {
       setLoading(false);
@@ -27,15 +29,22 @@ function App() {
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
-        setUser(session?.user || null);
-      }
-    );
+  (event, session) => {
+    setUser(session?.user || null);
+
+    if (event === "PASSWORD_RECOVERY") {
+      setResetMode(true);
+    }
+  }
+);
 
     return () => listener.subscription.unsubscribe();
   }, []);
 
   useEffect(() => {
+    if (resetMode) {
+  return <ResetPassword />;
+}
     if (adminMode) {
       setLoading(false);
       return;
