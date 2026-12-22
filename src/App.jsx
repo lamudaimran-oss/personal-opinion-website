@@ -17,35 +17,31 @@ function App() {
   const [error, setError] = useState("");
   const [resetMode, setResetMode] = useState(false);
   
-  useEffect(() => {
-    if (!supabase) {
-      setLoading(false);
-      setError("Koneksi database belum dikonfigurasi.");
-      return;
-    }
 
-    supabase.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user || null);
-    });
-
-    const { data: listener } = supabase.auth.onAuthStateChange(
-  (event, session) => {
-    setUser(session?.user || null);
-
-    if (event === "PASSWORD_RECOVERY") {
-      setResetMode(true);
-    }
+useEffect(() => {
+  if (!supabase) {
+    setLoading(false);
+    setError("Koneksi database belum dikonfigurasi.");
+    return;
   }
-);
 
-    if (event === "PASSWORD_RECOVERY") {
-      setResetMode(true);
+  supabase.auth.getSession().then(({ data }) => {
+    setUser(data.session?.user || null);
+  });
+
+  const { data: listener } = supabase.auth.onAuthStateChange(
+    (event, session) => {
+      setUser(session?.user || null);
+
+      if (event === "PASSWORD_RECOVERY") {
+        setResetMode(true);
+      }
     }
-  }
-);
+  );
 
-    return () => listener.subscription.unsubscribe();
-  }, []);
+  return () => listener.subscription.unsubscribe();
+}, []);
+
 
   useEffect(() => {
     if (resetMode) {
