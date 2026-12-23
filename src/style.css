@@ -1,14 +1,25 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================
+   DESIGN SYSTEM
+========================= */
 
 :root {
-  font-family: 'DM Sans', sans-serif;
-  color: #292821;
-  background: #f7f6f2;
+  font-family: 'Inter', sans-serif;
+  color: #151515;
+  background: #ffffff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  font-optical-sizing: auto;
+
+  --navy: #142B46;
+  --navy-dark: #0D1F34;
+  --black: #151515;
+  --white: #FFFFFF;
+  --gray: #737B85;
+  --light-gray: #F3F5F7;
+  --border: #E1E5E9;
 }
 
 * {
@@ -23,6 +34,7 @@ html {
 
 body {
   min-width: 320px;
+  background: var(--white);
 }
 
 a {
@@ -30,54 +42,71 @@ a {
   text-decoration: none;
 }
 
-button {
+button,
+input,
+textarea,
+select {
   font: inherit;
 }
 
+/* =========================
+   PUBLIC WEBSITE
+========================= */
+
 .website {
-  width: min(100% - 100px, 1160px);
+  width: min(100% - 100px, 1200px);
   margin: 0 auto;
 }
 
+/* HEADER */
+
 .header {
-  height: 92px;
+  min-height: 110px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #dedbd3;
+  border-bottom: 2px solid var(--navy);
 }
 
 .brand {
-  font-size: 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
+  color: var(--navy);
 }
 
 .navigation {
   display: flex;
-  gap: 38px;
+  align-items: center;
+  gap: 35px;
 }
 
 .navigation a {
   font-size: 13px;
-  color: #77746c;
+  font-weight: 500;
+  color: var(--black);
   transition: color 0.2s;
 }
 
 .navigation a:hover {
-  color: #292821;
+  color: var(--navy);
 }
 
 .search-button {
+  display: flex;
+  align-items: center;
   border: 0;
   background: transparent;
-  color: #292821;
+  color: var(--navy);
   cursor: pointer;
 }
 
+/* HERO */
+
 .hero {
-  min-height: 570px;
-  padding: 125px 0 105px;
+  min-height: 560px;
+  padding: 110px 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -85,25 +114,27 @@ button {
 }
 
 .eyebrow {
-  color: #8b877c;
+  color: var(--navy);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .hero h1 {
-  margin-top: 27px;
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(48px, 7vw, 84px);
-  font-weight: 400;
-  line-height: 1.13;
-  letter-spacing: -2px;
+  margin-top: 28px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -3px;
+  color: var(--navy);
 }
 
 .hero-description {
-  max-width: 460px;
+  max-width: 490px;
   margin-top: 25px;
-  color: #77746c;
+  color: var(--gray);
   font-size: 14px;
   line-height: 1.9;
 }
@@ -114,14 +145,17 @@ button {
   gap: 12px;
   margin-top: 32px;
   padding-bottom: 8px;
-  border-bottom: 1px solid #292821;
+  border-bottom: 1px solid var(--navy);
+  color: var(--navy);
   font-size: 13px;
   font-weight: 600;
 }
 
+/* ARTICLES */
+
 .articles {
   padding: 65px 0 100px;
-  border-top: 1px solid #dedbd3;
+  border-top: 1px solid var(--border);
 }
 
 .section-heading {
@@ -132,114 +166,104 @@ button {
 
 .section-heading h2 {
   margin-top: 14px;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 38px;
-  font-weight: 400;
+  font-weight: 600;
+  color: var(--navy);
 }
 
 .section-heading span {
-  color: #99958b;
+  color: var(--gray);
   font-size: 11px;
+  letter-spacing: 1px;
 }
 
 .empty-articles {
   min-height: 170px;
   margin-top: 35px;
-  border-top: 1px solid #dedbd3;
-  border-bottom: 1px solid #dedbd3;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: center;
   align-items: center;
-  color: #99958b;
+  color: var(--gray);
   font-size: 13px;
 }
 
-footer {
+.public-article-list {
+  margin-top: 35px;
+  border-top: 1px solid var(--border);
+}
+
+.public-article {
   padding: 30px 0;
-  border-top: 1px solid #dedbd3;
-  display: flex;
-  justify-content: space-between;
-  color: #89857b;
+  border-bottom: 1px solid var(--border);
+}
+
+.public-article h3 {
+  margin-top: 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.public-article > p:not(.eyebrow) {
+  margin-top: 12px;
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.public-article span {
+  display: block;
+  margin-top: 15px;
+  color: var(--gray);
   font-size: 11px;
 }
 
-@media (max-width: 650px) {
-  .website {
-    width: calc(100% - 40px);
-  }
+/* FOOTER */
 
-  .header {
-    height: 75px;
-  }
-
-  .brand {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-  }
-
-  .navigation {
-    gap: 15px;
-  }
-
-  .navigation a {
-    font-size: 11px;
-  }
-
-  .search-button {
-    display: none;
-  }
-
-  .hero {
-    min-height: 490px;
-    padding: 90px 0;
-  }
-
-  .hero h1 {
-    font-size: 49px;
-    letter-spacing: -1.5px;
-  }
-
-  .hero-description {
-    font-size: 13px;
-  }
-
-  .section-heading h2 {
-    font-size: 31px;
-  }
-
-  footer {
-    gap: 15px;
-    flex-direction: column;
-  }
+footer {
+  padding: 30px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  color: var(--gray);
+  font-size: 11px;
 }
 
-/* ADMIN LOGIN */
+/* =========================
+   ADMIN LOGIN & RESET
+========================= */
 
 .login-page {
   min-height: 100vh;
   display: grid;
   place-items: center;
   padding: 30px 20px;
-  background: #f7f6f2;
+  background: var(--light-gray);
 }
 
 .login-card {
   width: min(100%, 430px);
   padding: 48px;
-  background: #fffefa;
-  border: 1px solid #e7e3da;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--navy);
 }
 
 .login-card h1 {
   margin-top: 22px;
-  font-family: 'Playfair Display', serif;
-  font-size: 42px;
-  font-weight: 400;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--navy);
 }
 
 .login-description {
   margin: 12px 0 32px;
-  color: #858176;
+  color: var(--gray);
   font-size: 13px;
   line-height: 1.8;
 }
@@ -248,7 +272,7 @@ footer {
 .article-form label {
   display: block;
   margin: 20px 0 9px;
-  color: #555248;
+  color: var(--black);
   font-size: 12px;
   font-weight: 600;
 }
@@ -259,12 +283,11 @@ footer {
 .article-form select {
   width: 100%;
   padding: 13px 14px;
-  border: 1px solid #dedbd3;
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
   outline: none;
-  background: #fffefa;
-  color: #292821;
-  font: inherit;
+  background: var(--white);
+  color: var(--black);
   font-size: 13px;
 }
 
@@ -272,7 +295,7 @@ footer {
 .article-form input:focus,
 .article-form textarea:focus,
 .article-form select:focus {
-  border-color: #77746c;
+  border-color: var(--navy);
 }
 
 .login-card button,
@@ -280,17 +303,19 @@ footer {
   width: 100%;
   margin-top: 25px;
   padding: 15px;
-  border: 1px solid #292821;
-  background: #292821;
-  color: white;
+  border: 1px solid var(--navy);
+  border-radius: 3px;
+  background: var(--navy);
+  color: var(--white);
   cursor: pointer;
   font-size: 12px;
+  font-weight: 600;
   transition: 0.2s;
 }
 
 .login-card button:hover,
 .article-form button:hover {
-  background: #514e43;
+  background: var(--navy-dark);
 }
 
 .login-card button:disabled,
@@ -301,7 +326,7 @@ footer {
 
 .login-error {
   margin-top: 15px;
-  color: #a13b32;
+  color: #B42318;
   font-size: 12px;
 }
 
@@ -309,14 +334,16 @@ footer {
   display: block;
   margin-top: 25px;
   text-align: center;
-  color: #858176;
+  color: var(--gray);
   font-size: 12px;
 }
 
-/* ADMIN DASHBOARD */
+/* =========================
+   ADMIN DASHBOARD
+========================= */
 
 .admin-page {
-  width: min(100% - 80px, 1000px);
+  width: min(100% - 80px, 1100px);
   margin: 0 auto;
   padding: 65px 0 100px;
 }
@@ -326,44 +353,54 @@ footer {
   justify-content: space-between;
   align-items: center;
   padding-bottom: 35px;
-  border-bottom: 1px solid #dedbd3;
+  border-bottom: 2px solid var(--navy);
 }
 
 .admin-header h1,
 .admin-section-heading h2 {
   margin-top: 13px;
-  font-family: 'Playfair Display', serif;
-  font-size: 38px;
-  font-weight: 400;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--navy);
 }
 
 .admin-email {
   margin-top: 10px;
-  color: #858176;
+  color: var(--gray);
   font-size: 12px;
 }
 
 .logout-button,
 .article-actions button {
   padding: 10px 17px;
-  border: 1px solid #dedbd3;
+  border: 1px solid var(--navy);
+  border-radius: 3px;
   background: transparent;
-  color: #292821;
+  color: var(--navy);
   cursor: pointer;
   font-size: 12px;
+  font-weight: 600;
+}
+
+.logout-button:hover,
+.article-actions button:hover {
+  background: var(--navy);
+  color: var(--white);
 }
 
 .admin-message {
   margin: 25px 0;
   padding: 14px;
-  border: 1px solid #dedbd3;
-  color: #555248;
+  border: 1px solid var(--border);
+  background: var(--light-gray);
+  color: var(--navy);
   font-size: 13px;
 }
 
 .editor-section {
   padding: 55px 0;
-  border-bottom: 1px solid #dedbd3;
+  border-bottom: 1px solid var(--border);
 }
 
 .admin-section-heading {
@@ -374,7 +411,7 @@ footer {
 }
 
 .admin-section-heading span {
-  color: #858176;
+  color: var(--gray);
   font-size: 12px;
 }
 
@@ -389,8 +426,8 @@ footer {
 
 .article-form .content-editor {
   min-height: 300px;
-  font-family: Georgia, serif;
-  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
 }
 
 .article-form .featured-option {
@@ -414,8 +451,9 @@ footer {
 }
 
 .article-form .form-actions .cancel-button {
-  background: transparent;
-  color: #292821;
+  border-color: var(--border);
+  background: var(--white);
+  color: var(--navy);
 }
 
 .article-list-section {
@@ -423,7 +461,7 @@ footer {
 }
 
 .admin-article-list {
-  border-top: 1px solid #dedbd3;
+  border-top: 1px solid var(--border);
 }
 
 .admin-article {
@@ -432,19 +470,20 @@ footer {
   align-items: center;
   gap: 20px;
   padding: 23px 0;
-  border-bottom: 1px solid #dedbd3;
+  border-bottom: 1px solid var(--border);
 }
 
 .admin-article h3 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 20px;
-  font-weight: 400;
+  font-weight: 600;
+  color: var(--navy);
 }
 
 .admin-article p,
 .empty-admin {
   margin-top: 8px;
-  color: #858176;
+  color: var(--gray);
   font-size: 12px;
 }
 
@@ -454,10 +493,64 @@ footer {
 }
 
 .article-actions .delete-button {
-  color: #a13b32;
+  border-color: #B42318;
+  color: #B42318;
 }
 
+/* =========================
+   RESPONSIVE
+========================= */
+
 @media (max-width: 650px) {
+  .website {
+    width: calc(100% - 40px);
+  }
+
+  .header {
+    min-height: 90px;
+    gap: 15px;
+  }
+
+  .brand {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .navigation {
+    gap: 12px;
+  }
+
+  .navigation a {
+    font-size: 10px;
+  }
+
+  .search-button {
+    display: none;
+  }
+
+  .hero {
+    min-height: 470px;
+    padding: 80px 0;
+  }
+
+  .hero h1 {
+    font-size: 46px;
+    letter-spacing: -2px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  footer {
+    gap: 15px;
+    flex-direction: column;
+  }
+
   .login-card {
     padding: 32px 24px;
   }
@@ -467,12 +560,9 @@ footer {
     padding-top: 40px;
   }
 
-  .admin-header h1 {
-    font-size: 30px;
-  }
-
+  .admin-header h1,
   .admin-section-heading h2 {
-    font-size: 30px;
+    font-size: 29px;
   }
 
   .admin-article {
@@ -484,3 +574,5 @@ footer {
     flex-direction: column;
   }
 }
+
+
