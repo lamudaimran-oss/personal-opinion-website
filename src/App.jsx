@@ -15,7 +15,9 @@ function App() {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [resetMode, setResetMode] = useState(false);
+  const [resetMode, setResetMode] = useState(
+  window.location.pathname === "/reset-password"
+);
   
 
 useEffect(() => {
@@ -44,9 +46,6 @@ useEffect(() => {
 
 
   useEffect(() => {
-    if (resetMode) {
-  return <ResetPassword />;
-}
     if (adminMode) {
       setLoading(false);
       return;
