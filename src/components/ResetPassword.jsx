@@ -22,23 +22,61 @@ function ResetPassword() {
       return;
     }
 
-    setLoading(true);
-
-    const { error } = await supabase.auth.updateUser({
-      password,
-    });
-
-    setLoading(false);
-
-    if (error) {
-      setMessage(error.message);
+    if (!supabase) {
+      setMessage("Koneksi Supabase tidak tersedia.");
       return;
     }
 
-    setMessage("Kata sandi berhasil diperbarui. Silakan login kembali.");
-    setTimeout(() => {
-      window.location.href = "/admin";
-    }, 2000);
+    setLoading(true);
+
+    try {
+      let { data: sessionData } = await supabase.auth.getSession();
+
+      if (!sessionData.session) {
+        const hashParams = new URLSearchParams(
+          window.location.hash.substring(1)
+        );
+
+        const accessToken = hashParams.get("access_token");
+        const refreshToken = hashParams.get("refresh_token");
+
+        if (accessToken && refreshToken) {
+          const { data, error } = await supabase.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken,
+          });
+
+          if (error) throw error;
+
+          sessionData = data;
+        }
+      }
+
+      if (!sessionData.session) {
+        throw new Error(
+          "Sesi pemulihan tidak ditemukan. Silakan minta tautan reset password baru."
+        );
+      }
+
+      const { error } = await supabase.auth.updateUser({
+        password,
+      });
+
+      if (error) throw error;
+
+      setMessage("Kata sandi berhasil diperbarui.");
+
+      await supabase.auth.signOut();
+
+      setTimeout(() => {
+        window.location.href = "/admin";
+      }, 2000);
+
+    } catch (err) {
+      setMessage(err.message);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -67,7 +105,7 @@ function ResetPassword() {
         {message && <p>{message}</p>}
 
         <button type="submit" disabled={loading}>
-          {loading ? "Menyimpan..." : "Simpan Kata Sandi Baru"}
+          {loading ? "Memproses..." : "Simpan Kata Sandi Baru"}
         </button>
       </form>
     </main>
@@ -75,3 +113,8 @@ function ResetPassword() {
 }
 
 export default ResetPassword;
+
+
+   
+
+  
