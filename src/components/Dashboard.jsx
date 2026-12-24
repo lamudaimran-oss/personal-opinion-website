@@ -17,6 +17,7 @@ const emptyArticle = {
   category_id: "",
   status: "draft",
   featured: false,
+  editorial_pick: false,
   cover_image: "",
 };
 
@@ -232,6 +233,16 @@ export default function Dashboard({ user, onLogout }) {
             />
             Jadikan tulisan unggulan
           </label>
+          <label className="featured-option">
+  <input
+    type="checkbox"
+    checked={form.editorial_pick}
+    onChange={(e) =>
+      updateField("editorial_pick", e.target.checked)
+    }
+  />
+  Jadikan Pilihan Editorial
+</label>
 
           <div className="form-actions">
             <button type="submit" disabled={saving}>
