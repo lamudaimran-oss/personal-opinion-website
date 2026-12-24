@@ -9,7 +9,7 @@ import ResetPassword from "./components/ResetPassword";
 
 function App() {
   const [user, setUser] = useState(null);
-  const [adminMode, setAdminMode] = useState(
+  const [adminMode] = useState(
     window.location.pathname === "/admin"
   );
   const [articles, setArticles] = useState([]);
@@ -75,6 +75,14 @@ function App() {
     );
   }
 
+  const featuredArticle = articles.find(
+    (article) => article.featured
+  );
+
+  const latestArticles = articles.filter(
+    (article) => !article.featured
+  );
+
   return (
     <main className="website">
 
@@ -105,26 +113,64 @@ function App() {
         </button>
       </nav>
 
-      {/* HERO */}
+      {/* FEATURED ARTICLE */}
 
-      <section className="hero" id="home">
-        <p className="eyebrow">SELAMAT DATANG</p>
+      <section className="featured-section">
+        {loading ? (
+          <div className="empty-articles">
+            Memuat artikel unggulan...
+          </div>
+        ) : error ? (
+          <div className="empty-articles">{error}</div>
+        ) : featuredArticle ? (
+          <>
+            <p className="eyebrow">ARTIKEL UNGGULAN</p>
 
-        <h1>
-          Merawat pikiran,
-          <br />
-          melalui tulisan.
-        </h1>
+            <article className="featured-article">
+              {featuredArticle.cover_image && (
+                <div className="featured-image">
+                  <img
+                    src={featuredArticle.cover_image}
+                    alt={featuredArticle.title}
+                  />
+                </div>
+              )}
 
-        <p className="hero-description">
-          Sebuah ruang untuk menuangkan gagasan,
-          membaca realitas, dan menyampaikan pandangan
-          terhadap berbagai persoalan.
-        </p>
+              <div className="featured-content">
+                <p className="featured-category">
+                  {featuredArticle.categories?.name || "OPINI"}
+                </p>
 
-        <a href="#opini" className="read-link">
-          Jelajahi tulisan <ArrowUpRight size={17} />
-        </a>
+                <h1>{featuredArticle.title}</h1>
+
+                <p className="featured-excerpt">
+                  {featuredArticle.excerpt}
+                </p>
+
+                <div className="featured-meta">
+                  <span>
+                    {featuredArticle.author_name || "Penulis"}
+                  </span>
+
+                  <span>
+                    {featuredArticle.published_at
+                      ? new Date(
+                          featuredArticle.published_at
+                        ).toLocaleDateString("id-ID")
+                      : ""}
+                  </span>
+                </div>
+              </div>
+            </article>
+          </>
+        ) : (
+          <>
+            <p className="eyebrow">ARTIKEL UNGGULAN</p>
+            <div className="empty-articles">
+              Belum ada artikel unggulan yang diterbitkan.
+            </div>
+          </>
+        )}
       </section>
 
       {/* LATEST ARTICLES */}
@@ -142,16 +188,14 @@ function App() {
             Memuat tulisan...
           </div>
         ) : error ? (
+          <div className="empty-articles">{error}</div>
+        ) : latestArticles.length === 0 ? (
           <div className="empty-articles">
-            {error}
-          </div>
-        ) : articles.length === 0 ? (
-          <div className="empty-articles">
-            Belum ada tulisan yang diterbitkan.
+            Belum ada tulisan lainnya.
           </div>
         ) : (
           <div className="public-article-list">
-            {articles.map((article) => (
+            {latestArticles.map((article) => (
               <article className="public-article" key={article.id}>
                 <p className="eyebrow">
                   {article.categories?.name || "OPINI"}
@@ -164,7 +208,9 @@ function App() {
                 <span>
                   {article.author_name || "Penulis"} ·{" "}
                   {article.published_at
-                    ? new Date(article.published_at).toLocaleDateString("id-ID")
+                    ? new Date(
+                        article.published_at
+                      ).toLocaleDateString("id-ID")
                     : ""}
                 </span>
               </article>
@@ -213,4 +259,5 @@ function App() {
 }
 
 export default App;
+
 
