@@ -16,34 +16,32 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [resetMode, setResetMode] = useState(
-  window.location.pathname === "/reset-password"
-);
-  
-
-useEffect(() => {
-  if (!supabase) {
-    setLoading(false);
-    setError("Koneksi database belum dikonfigurasi.");
-    return;
-  }
-
-  supabase.auth.getSession().then(({ data }) => {
-    setUser(data.session?.user || null);
-  });
-
-  const { data: listener } = supabase.auth.onAuthStateChange(
-    (event, session) => {
-      setUser(session?.user || null);
-
-      if (event === "PASSWORD_RECOVERY") {
-        setResetMode(true);
-      }
-    }
+    window.location.pathname === "/reset-password"
   );
 
-  return () => listener.subscription.unsubscribe();
-}, []);
+  useEffect(() => {
+    if (!supabase) {
+      setLoading(false);
+      setError("Koneksi database belum dikonfigurasi.");
+      return;
+    }
 
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user || null);
+    });
+
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setUser(session?.user || null);
+
+        if (event === "PASSWORD_RECOVERY") {
+          setResetMode(true);
+        }
+      }
+    );
+
+    return () => listener.subscription.unsubscribe();
+  }, []);
 
   useEffect(() => {
     if (adminMode) {
@@ -64,9 +62,11 @@ useEffect(() => {
 
     loadArticles();
   }, [adminMode]);
-if (resetMode) {
-  return <ResetPassword />;
-}
+
+  if (resetMode) {
+    return <ResetPassword />;
+  }
+
   if (adminMode) {
     return user ? (
       <Dashboard user={user} onLogout={() => setUser(null)} />
@@ -77,22 +77,38 @@ if (resetMode) {
 
   return (
     <main className="website">
-      <header className="header">
-        <a href="/" className="brand">PERSONAL JOURNAL</a>
 
-        <nav className="navigation">
-          <a href="/">Beranda</a>
-          <a href="#articles">Tulisan</a>
-          <a href="#about">Tentang</a>
-        </nav>
+      {/* MASTHEAD */}
 
-        <a href="/admin" className="search-button" aria-label="Admin">
-          <Search size={19} />
+      <header className="masthead">
+        <a href="/" className="masthead-brand">
+          NAMA WEBSITE
         </a>
       </header>
 
+      {/* NAVIGATION */}
+
+      <nav className="navigation-bar">
+        <div className="navigation">
+          <a href="/">Beranda</a>
+          <a href="#opini">Opini</a>
+          <a href="#cerpen">Cerpen</a>
+          <a href="#resensi-buku">Resensi Buku</a>
+        </div>
+
+        <button
+          className="search-button"
+          aria-label="Cari tulisan"
+          type="button"
+        >
+          <Search size={19} />
+        </button>
+      </nav>
+
+      {/* HERO */}
+
       <section className="hero" id="home">
-        <p className="eyebrow">CATATAN • PEMIKIRAN • OPINI</p>
+        <p className="eyebrow">SELAMAT DATANG</p>
 
         <h1>
           Merawat pikiran,
@@ -106,24 +122,29 @@ if (resetMode) {
           terhadap berbagai persoalan.
         </p>
 
-        <a href="#articles" className="read-link">
+        <a href="#opini" className="read-link">
           Jelajahi tulisan <ArrowUpRight size={17} />
         </a>
       </section>
 
-      <section className="articles" id="articles">
+      {/* LATEST ARTICLES */}
+
+      <section className="articles" id="opini">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">ARSIP PEMIKIRAN</p>
+            <p className="eyebrow">ARSIP TULISAN</p>
             <h2>Tulisan terbaru</h2>
           </div>
-          <span>JURNAL OPINI</span>
         </div>
 
         {loading ? (
-          <div className="empty-articles">Memuat tulisan...</div>
+          <div className="empty-articles">
+            Memuat tulisan...
+          </div>
         ) : error ? (
-          <div className="empty-articles">{error}</div>
+          <div className="empty-articles">
+            {error}
+          </div>
         ) : articles.length === 0 ? (
           <div className="empty-articles">
             Belum ada tulisan yang diterbitkan.
@@ -135,8 +156,11 @@ if (resetMode) {
                 <p className="eyebrow">
                   {article.categories?.name || "OPINI"}
                 </p>
+
                 <h3>{article.title}</h3>
+
                 <p>{article.excerpt}</p>
+
                 <span>
                   {article.author_name || "Penulis"} ·{" "}
                   {article.published_at
@@ -149,12 +173,44 @@ if (resetMode) {
         )}
       </section>
 
-      <footer id="about">
+      {/* OTHER CATEGORIES */}
+
+      <section className="articles" id="cerpen">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">KARYA SASTRA</p>
+            <h2>Cerpen</h2>
+          </div>
+        </div>
+
+        <div className="empty-articles">
+          Ruang untuk karya cerpen.
+        </div>
+      </section>
+
+      <section className="articles" id="resensi-buku">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">LITERASI</p>
+            <h2>Resensi Buku</h2>
+          </div>
+        </div>
+
+        <div className="empty-articles">
+          Ruang untuk ulasan dan resensi buku.
+        </div>
+      </section>
+
+      {/* FOOTER */}
+
+      <footer>
         <p>Ruang untuk berpikir dan menulis.</p>
-        <span>© 2026 — Personal Journal</span>
+        <span>© 2026</span>
       </footer>
+
     </main>
   );
 }
 
 export default App;
+
