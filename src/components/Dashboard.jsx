@@ -89,6 +89,23 @@ export default function Dashboard({ user, onLogout }) {
     setMessage("");
 
     try {
+      
+if (form.editorial_pick) {
+  const editorialCount = articles.filter(
+    (article) =>
+      article.editorial_pick &&
+      article.id !== editingId
+  ).length;
+
+  if (editorialCount >= 3) {
+    setMessage(
+      "Maksimal hanya tiga artikel yang dapat dijadikan Pilihan Editorial."
+    );
+    setSaving(false);
+    return;
+  }
+}
+
       const payload = {
         ...form,
         slug: makeSlug(form.slug || form.title),
